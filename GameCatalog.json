@@ -1,5 +1,65 @@
 [
   {
+    "id": "wolf3d",
+    "title": "Wolfenstein 3D",
+    "author": "id Software · Apogee",
+    "symbol": "castle.fill",
+    "description": "Escape Castle Wolfenstein in the original shareware episode. Press Start, then choose New Game.",
+    "dutch": "Ontsnap uit kasteel Wolfenstein in de originele shareware-aflevering. Druk op Start en kies New Game.",
+    "url": "https://www.classicdosgames.com/files/games/id/1wolf14.zip",
+    "bytes": 856401,
+    "sha256": "cb2a2ef7ecef14152c65ff93cc3b84fbd3e8eb0c5c1de41a6fc8cdef559451a8",
+    "program": "C:\\WOLF3D\\WOLF3D.EXE",
+    "edition": "Shareware",
+    "installer": {
+      "kind": "apogee",
+      "completion": "07cf9c95d10ed698",
+      "installedSHA256": "523863a5a0f33fb39e7f27b19eea7ed25c6bcc0ed49c83025168d84f907301d6"
+    },
+    "machine": "dos",
+    "featured": true
+  },
+  {
+    "id": "doom",
+    "title": "DOOM",
+    "author": "id Software",
+    "symbol": "flame.fill",
+    "description": "Explore the Phobos base in Knee-Deep in the Dead, the first episode of DOOM.",
+    "dutch": "Verken de basis op Phobos in Knee-Deep in the Dead, de eerste aflevering van DOOM.",
+    "url": "https://www.classicdosgames.com/files/games/id/doom19s.zip",
+    "bytes": 2450688,
+    "sha256": "cacf0142b31ca1af00796b4a0339e07992ac5f21bc3f81e7532fe1b5e1b486e6",
+    "program": "C:\\DOOMS\\DOOM.EXE",
+    "edition": "Shareware",
+    "installer": {
+      "kind": "deice",
+      "completion": "acb8eb0229023e43",
+      "installedSHA256": "e18ef6c6f1fc3304d3c8ff032f9991e54cd92404d79d871b8a6509648fa224c9"
+    },
+    "machine": "dos",
+    "featured": true
+  },
+  {
+    "id": "duke3d",
+    "title": "Duke Nukem 3D",
+    "author": "3D Realms",
+    "symbol": "building.2.fill",
+    "description": "Take a tour of Hollywood and the streets of Los Angeles in L.A. Meltdown.",
+    "dutch": "Verken Hollywood en de straten van Los Angeles in L.A. Meltdown.",
+    "url": "https://www.classicdosgames.com/files/games/apogee/3dduke13.zip",
+    "bytes": 5924374,
+    "sha256": "c67efd179022bc6d9bde54f404c707cbcbdc15423c20be72e277bc2bdddf3d0e",
+    "program": "C:\\DUKE3D\\DUKE3D.EXE",
+    "edition": "Shareware",
+    "installer": {
+      "kind": "duke3d",
+      "completion": "333616cfcc02060a",
+      "installedSHA256": "6c32d82260f640075a3f03f96178d592f1966a1aeaee887f4deacf1d7103d716"
+    },
+    "machine": "dos",
+    "featured": true
+  },
+  {
     "id": "jetpack",
     "title": "Jetpack",
     "author": "Adept Software",
@@ -39,6 +99,82 @@
     "sha256": "d90bb402b166520eb555b84c9abafc61dbf258e66f04b9a781047d366c0fc246",
     "program": "C:\\BRIX.EXE",
     "edition": "Public domain",
+    "machine": "dos"
+  },
+  {
+    "id": "keen4",
+    "title": "Commander Keen 4",
+    "author": "id Software · Apogee",
+    "symbol": "moon.stars.fill",
+    "description": "Bounce through the Shadowlands on your pogo stick and rescue the Council Members in Secret of the Oracle.",
+    "dutch": "Spring op je pogostick door de Shadowlands en red de raadsleden in Secret of the Oracle.",
+    "url": "https://www.classicdosgames.com/files/games/id/4keen.zip",
+    "bytes": 729683,
+    "sha256": "f7c63feb8bbec817646d95aa26313df1654c01eda8f7ccc5cfd0c0bc0b5e305e",
+    "program": "C:\\KEEN\\KEEN4E.EXE",
+    "edition": "Shareware",
+    "installer": {
+      "kind": "apogee",
+      "completion": "abf4052f797c7313",
+      "installedSHA256": "3b47e14585c65ee309784599db678c6f42e9c91fd1481a25b3378cfa81998c2f"
+    },
+    "machine": "dos"
+  },
+  {
+    "id": "heretic",
+    "title": "Heretic",
+    "author": "Raven Software · id Software",
+    "symbol": "wand.and.stars",
+    "description": "Find a way out of the City of the Damned in the first episode of this dark fantasy adventure.",
+    "dutch": "Zoek een uitweg uit de City of the Damned in de eerste aflevering van dit duistere avontuur.",
+    "url": "https://www.classicdosgames.com/files/games/raven/htic_v12.zip",
+    "bytes": 2898794,
+    "sha256": "5ffbb47e4a5750fef144c312973ee5782266b4a63474b77478103b6c1aaed39d",
+    "program": "C:\\HERETIC\\HERETIC.EXE",
+    "edition": "Shareware",
+    "installer": {
+      "kind": "deice",
+      "completion": "049f717886b716ea",
+      "installedSHA256": "47fd1f900e51d4a58acafa6679adf73b591fd52f695c2954345a1c136696d776"
+    },
+    "machine": "dos"
+  },
+  {
+    "id": "raptor",
+    "title": "Raptor — Call of the Shadows",
+    "author": "Cygnus Studios · Apogee",
+    "symbol": "airplane",
+    "description": "Fly over the Bravo Sector and spend your earnings on upgrades between missions.",
+    "dutch": "Vlieg over de Bravo Sector en koop tussen de missies door upgrades met je verdiensten.",
+    "url": "https://www.classicdosgames.com/files/games/mountainking/1rap12.zip",
+    "bytes": 2013010,
+    "sha256": "7d6b062dcdc76d9ea02d8d71af14e5043223581d792f6ead4eb1316fd0351552",
+    "program": "C:\\RAPTOR\\RAP.EXE",
+    "edition": "Shareware",
+    "installer": {
+      "kind": "raptor",
+      "completion": "e61b7276bf68a57a",
+      "installedSHA256": "fa561cab19e37458719f60e4234d70a2d374ec24baaf4337c17246e28c3b6c82"
+    },
+    "machine": "dos"
+  },
+  {
+    "id": "monster-bash",
+    "title": "Monster Bash",
+    "author": "Apogee",
+    "symbol": "moon.fill",
+    "description": "Help Johnny Dash rescue missing pets from Count Chuck in the first episode.",
+    "dutch": "Help Johnny Dash de verdwenen huisdieren te redden uit de klauwen van Count Chuck in de eerste aflevering.",
+    "url": "https://www.classicdosgames.com/files/games/apogee/1bash21.zip",
+    "bytes": 1040637,
+    "sha256": "172126a2c8403636390550f98ed8bfe73ce614f66f86745a1eaab85a9bef439b",
+    "program": "C:\\BASH\\BASH1.EXE",
+    "edition": "Shareware",
+    "installer": {
+      "kind": "apogee",
+      "completion": "6a03c8c96148741e",
+      "installedSHA256": "203a41fdff1588a41415851022d7ba8f2712e780b0d0015e8a047306d7ce15cf"
+    },
     "machine": "dos"
   },
   {

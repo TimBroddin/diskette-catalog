@@ -31,9 +31,11 @@ for game in games:
     check(re.fullmatch("[0-9a-f]{64}", game["sha256"]), "sha256")
     check(game["edition"] in {"Freeware", "Public domain", "Open source", "Shareware"}, "edition")
     check(("program" in game) == (machine == "dos"), "program")
+    if "featured" in game:
+        check(machine == "dos" and game["edition"] == "Shareware" and game["featured"] is True, "featured")
     if "installer" in game:
         recipe = game["installer"]
-        check(machine == "dos" and recipe["kind"] in {"jazz", "apogee"}, "installer")
+        check(machine == "dos" and recipe["kind"] in {"jazz", "apogee", "deice", "duke3d", "raptor"}, "installer")
         check(re.fullmatch("[0-9a-f]{16}", recipe["completion"]), "completion")
     if "amiga1200" in game:
         check(machine == "amiga" and type(game["amiga1200"]) is bool, "amiga1200")
