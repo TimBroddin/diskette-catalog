@@ -4,8 +4,8 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-formats = {"dos": ".zip", "msx": ".rom", "c64": ".prg", "atari800": ".atr",
-           "amiga": ".adf", "spectrum": ".tap"}
+formats = {"dos": ".zip", "msx": (".rom", ".zip"), "c64": ".prg", "atari800": (".atr", ".xex"),
+           "amiga": ".adf", "spectrum": (".tap", ".z80")}
 ids = set()
 
 
@@ -27,6 +27,17 @@ for game in games:
     url = urlsplit(game["url"])
     check(url.scheme == "https" and url.hostname and not url.username and not url.password, "url")
     check(url.path.lower().endswith(formats[machine]), "format")
+    if "source" in game:
+        source = urlsplit(game["source"])
+        check(source.scheme == "https" and source.hostname and not source.username and not source.password, "source")
+    check(("member" in game) == (machine == "msx" and url.path.lower().endswith(".zip")), "member")
+    if "member" in game:
+        member = game["member"]
+        check(member["path"].lower().endswith(".rom") and "\\" not in member["path"]
+              and not {"", ".", ".."}.intersection(member["path"].split("/")), "cartridge path")
+        size = member["bytes"]
+        check(type(size) is int and 8192 <= size <= 8388608 and size % 8192 == 0, "cartridge size")
+        check(re.fullmatch("[0-9a-f]{64}", member["sha256"]), "cartridge digest")
     check(isinstance(game["bytes"], int) and game["bytes"] > 0, "bytes")
     check(re.fullmatch("[0-9a-f]{64}", game["sha256"]), "sha256")
     check(game["edition"] in {"Freeware", "Public domain", "Open source", "Shareware"}, "edition")
@@ -35,13 +46,14 @@ for game in games:
         check(machine == "dos" and game["edition"] == "Shareware" and game["featured"] is True, "featured")
     if "installer" in game:
         recipe = game["installer"]
-        check(machine == "dos" and recipe["kind"] in {"jazz", "apogee", "deice", "duke3d", "raptor"}, "installer")
+        check(machine == "dos" and recipe["kind"] in {"jazz", "apogee", "deice", "duke3d", "raptor", "epicPinball"}, "installer")
         check(re.fullmatch("[0-9a-f]{16}", recipe["completion"]), "completion")
     if "amiga1200" in game:
         check(machine == "amiga" and type(game["amiga1200"]) is bool, "amiga1200")
-    check(("tape" in game) == (machine == "spectrum"), "tape")
+    check(("tape" in game) == (machine == "spectrum" and url.path.lower().endswith(".tap")), "tape")
     if "tape" in game:
-        check(32768 <= game["tape"]["entry"] <= 65535, "entry")
+        check(type(game["tape"].get("systemVariables", False)) is bool, "systemVariables")
+        check(23296 <= game["tape"]["entry"] <= 65535, "entry")
     for kind in ("installer", "tape"):
         if kind in game:
             check(re.fullmatch("[0-9a-f]{64}", game[kind]["installedSHA256"]), kind)

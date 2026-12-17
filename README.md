@@ -16,15 +16,21 @@
 
 These three entries open the DOS catalog. Each download includes the game's first episode. Commander Keen 4, Heretic, Monster Bash and Raptor are also available as shareware.
 
+[Epic Pinball](https://www.classicdosgames.com/game/Epic_Pinball.html) includes the Super Android shareware table. Diskette runs the original setup program to enable Sound Blaster audio.
+
 ## How it works
 
-The app and website ship a reviewed revision of [GameCatalog.json](GameCatalog.json) and [the screenshots](GameScreenshots). Opening a game link selects its catalog entry. Downloading starts when you choose **Install & play**.
+The optional `source` points to the creator, competition or archive page with release details. The app and website ship a reviewed revision of [GameCatalog.json](GameCatalog.json) and [the screenshots](GameScreenshots). Opening a game link selects its catalog entry. Downloading starts when you choose **Install & play**.
 
 Diskette checks each download's size and SHA-256 digest before importing it. Some games need an extra step.
 
-- DOS entries name the executable. An optional `installer` selects a built-in setup routine and identifies the expected result. The app handles Apogee setup, Jazz Jackrabbit and the DEICE installer used by DOOM and Heretic. Duke Nukem 3D and Raptor also need their own sound setup steps. The optional `featured` flag selects first episodes for the opening section.
+- DOS entries name the executable. An optional `installer` selects a built-in setup routine and identifies the expected result. The app handles Apogee setup, Jazz Jackrabbit and the DEICE installer used by DOOM and Heretic. Duke Nukem 3D and Raptor also need their own sound setup steps. The optional `featured` flag selects shareware classics for the opening section.
 - Amiga entries with `amiga1200` set to true start with the A1200 profile. The Amiga selections were tested with AROS.
-- ZX Spectrum entries with `tape` use a 48K BASIC loader followed by one CODE block. Diskette prepares a Z80 snapshot with the listed entry address and verifies its digest.
+- ZX Spectrum entries with `tape` use a 48K BASIC loader followed by one or more CODE blocks. Diskette prepares a Z80 snapshot with the listed entry address and verifies its digest. When `systemVariables` is true, the snapshot includes OpenSE BASIC channel settings. A direct 48K Z80 download needs no tape recipe.
+- MSX ZIP downloads specify a `member` with the exact cartridge path, byte count and SHA-256 digest. Diskette checks the archive and the extracted cartridge separately.
+- Atari 8-bit games can use ATR disks or XEX executables.
+
+The [C64 Games collection by wagiminator](https://github.com/wagiminator/C64-Games) is licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The screenshots of Fleetfoot, Gulp!, Gumdrop, Jetdash, Nighthold, Skyhop, Sunrush, Swarm, Thorn, Vexor and Zyron are resized emulator captures under the same license.
 
 ## Suggest a game
 
